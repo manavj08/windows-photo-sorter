@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone storage</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="organizer.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="mx-logo"><i></i>phone storage</span>
+  <a class="mx-btn small" href="organizer.html">File organizer</a>
+  <a class="mx-btn small" href="index.html">Photo sorter</a>
+  <span class="spacer"></span>
+  <button class="mx-btn" id="theme" aria-label="Switch theme">Dark</button>
+</header>
+<main class="wrap">
+  <h1>Check my Android phone</h1>
+  <p class="mx-sub">Private: the phone is read over the USB cable and nothing leaves this computer. <b>Nothing on the phone is changed unless you switch deleting on and confirm.</b></p>
+  <section class="box">
+    <label>Phone</label>
+    <p id="dev" class="mx-sub">Looking for a phone…</p>
+    <p class="mx-sub">Setup: Settings &gt; About phone &gt; tap Build number 7 times &gt; Developer options &gt; USB debugging on. Plug in the cable, choose "File transfer", and tap Allow on the phone. <b>iPhone:</b> import the photos to this PC first, then scan that folder in the File organizer.</p>
+    <div class="row"><button class="mx-btn solid" id="scan">Scan phone</button><button class="mx-btn" id="stop" hidden>Stop</button><button class="mx-btn" id="refresh">Look again</button><span class="mx-sub" id="status" role="status"></span></div>
+    <div class="bar" id="barBox" hidden><i id="bar"></i></div>
+  </section>
+  <section id="report" hidden>
+    <div class="cards" id="cards"></div>
+    <div class="tabs"><button class="mx-btn small" id="tabStore" aria-pressed="true">Storage</button><button class="mx-btn small" id="tabDups" aria-pressed="false">Duplicates</button><button class="mx-btn small" id="tabBig" aria-pressed="false">Largest files</button></div>
+    <div id="paneStore"><div class="skipbox" id="storeBox"></div></div>
+    <div id="paneDups" hidden>
+      <div class="warn"><label class="chk"><input type="checkbox" id="allow"> Allow deleting from my phone. <b>Phone deletes are permanent: there is no Recycle Bin.</b></label></div>
+      <div id="dupList"></div>
+      <div class="pager"><button class="mx-btn small" id="dupPrev">Previous</button><span id="dupPage" class="mx-sub"></span><button class="mx-btn small" id="dupNext">Next</button></div>
+    </div>
+    <div id="paneBig" hidden><div class="scroll"><table><thead><tr><th>Size</th><th>File on phone</th></tr></thead><tbody id="bigRows"></tbody></table></div></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="phone.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Document organizer</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="organizer.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="mx-logo"><i></i>file organizer</span>
+  <a class="mx-btn small" href="index.html">Photo sorter</a>
+  <a class="mx-btn small" href="phone.html">Android phone</a>
+  <span class="spacer"></span>
+  <button class="mx-btn" id="theme" aria-label="Switch theme">Dark</button>
+</header>
+
+<main class="wrap">
+  <h1>Rename and sort my files</h1>
+  <p class="mx-sub">Private: files are read on this computer only. <b>Nothing is renamed or moved until you approve the list.</b></p>
+
+  <p class="warn" id="warnPkg" hidden></p>
+  <section class="box" aria-label="Choose what to scan">
+    <label>What to scan</label>
+    <div class="row" id="drives"></div>
+    <ul class="srcs" id="srcs"></ul>
+    <div class="row"><input id="srcIn" type="text" placeholder="Type or paste a folder, then press Add" autocomplete="off">
+      <button class="mx-btn" id="add">Add</button><button class="mx-btn" id="pickSrc">Browse</button></div>
+    <label for="dst">Move approved files into</label>
+    <div class="row"><input id="dst" type="text" placeholder="(chosen automatically)" autocomplete="off"><button class="mx-btn" id="pickDst">Browse</button></div>
+    <div class="row opts">
+      <label class="chk"><input type="checkbox" id="photos" checked> Photos and screenshots (by year)</label>
+      <label class="chk"><input type="checkbox" id="videos" checked> Videos (by year)</label>
+      <label class="chk">Ignore images under <input type="number" id="minkb" value="30" min="0" max="5000"> KB</label>
+    </div>
+    <p class="mx-sub">Skipped automatically: system and program folders, code projects, hidden folders, and OneDrive files that are not downloaded to this PC.</p>
+    <div class="row">
+      <button class="mx-btn solid" id="scan">Scan and build the list</button>
+      <button class="mx-btn" id="pause" hidden>Pause</button>
+      <button class="mx-btn" id="stop" hidden>Stop</button>
+      <button class="mx-btn" id="undo" hidden>Undo last run</button>
+      <span class="mx-sub" id="status" role="status"></span>
+    </div>
+    <div class="bar" id="barBox" hidden><i id="bar"></i></div>
+  </section>
+
+  <section id="review" hidden>
+    <div class="cards" id="cards"></div>
+    <p class="warn" id="warnVol" hidden>The destination is on a different drive, so moving copies each file and then removes the original. It is slower and needs free space.</p>
+    <div class="tabs" role="tablist">
+      <button class="mx-btn small" id="tabList" aria-pressed="true">Changes</button>
+      <button class="mx-btn small" id="tabDups" aria-pressed="false">Duplicates</button>
+      <button class="mx-btn small" id="tabLarge" aria-pressed="false">Largest files</button>
+      <button class="mx-btn small" id="tabSkip" aria-pressed="false">Skipped</button>
+    </div>
+
+    <div id="paneList">
+      <div class="head">
+        <select id="fType" class="mx-select" aria-label="Filter by type"></select>
+        <select id="fConf" class="mx-select" aria-label="Filter by match"><option value="">Any match</option><option>high</option><option>medium</option><option>low</option></select>
+        <select id="fAppr" class="mx-select" aria-label="Filter by ticked"><option value="">Ticked or not</option><option value="1">Ticked</option><option value="0">Not ticked</option></select>
+        <input id="fQ" type="search" placeholder="Search name or folder" aria-label="Search">
+        <span class="spacer"></span>
+        <button class="mx-btn small" id="all">Tick all shown</button>
+        <button class="mx-btn small" id="none">Untick all shown</button>
+        <button class="mx-btn small" id="csv">Open as CSV</button>
+        <button class="mx-btn solid" id="apply">Move approved files</button>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th><span class="sr">Approve</span></th><th>Current name</th><th>New name</th><th>Folder</th><th>Match</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="pager"><button class="mx-btn small" id="prev">Previous</button><span id="pageInfo" class="mx-sub"></span><button class="mx-btn small" id="next">Next</button></div>
+    </div>
+
+    <div id="paneDups" hidden>
+      <div class="head">
+        <span class="mx-sub" id="dupInfo">Finds files that are exact copies of each other. Nothing is deleted until you press Delete.</span>
+        <span class="spacer"></span>
+        <button class="mx-btn solid small" id="dupFind">Find duplicates</button>
+      </div>
+      <div id="dupList"></div>
+      <div class="pager"><button class="mx-btn small" id="dupPrev">Previous</button><span id="dupPage" class="mx-sub"></span><button class="mx-btn small" id="dupNext">Next</button></div>
+    </div>
+    <div id="paneLarge" hidden><div class="scroll"><table><thead><tr><th>Size</th><th>Type</th><th>Location</th><th></th></tr></thead><tbody id="largeRows"></tbody></table></div></div>
+    <div id="paneSkip" hidden><div class="skipbox" id="skipBox"></div></div>
+  </section>
+  <p class="mx-empty" id="empty" hidden></p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="organizer.js"></script>
+</body>
+</html>
