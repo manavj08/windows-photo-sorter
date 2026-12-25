@@ -1,0 +1,20 @@
+{
+  "_help": "Edit freely. Each subject is a name plus keywords that appear in its notes and assignments. The organizer counts keyword hits to guess the subject when a file doesn't say it outright.",
+  "subjects": {
+    "Cloud Computing": ["cloud", "virtualization", "hypervisor", "saas", "paas", "iaas", "multitenancy", "aws", "azure", "elasticity"],
+    "Machine Learning": ["machine learning", "supervised", "unsupervised", "regression", "neural network", "training data", "overfitting", "classification"],
+    "Artificial Intelligence": ["artificial intelligence", "expert system", "search algorithm", "heuristic", "knowledge representation"],
+    "Data Structures": ["linked list", "stack", "queue", "binary tree", "graph traversal", "hashing", "data structure"],
+    "Database Management": ["dbms", "sql", "normalization", "er diagram", "transaction", "relational", "database"],
+    "Operating Systems": ["operating system", "process scheduling", "deadlock", "paging", "semaphore", "kernel"],
+    "Computer Networks": ["osi model", "tcp", "ip address", "routing", "subnet", "network layer"],
+    "Software Engineering": ["sdlc", "agile", "uml", "software testing", "requirement analysis", "scrum"],
+    "Python Programming": ["python", "pandas", "numpy", "django", "flask"],
+    "Java Programming": ["java", "jvm", "servlet", "spring"],
+    "Web Technology": ["html", "css", "javascript", "react", "node.js", "responsive design"],
+    "Cyber Security": ["cryptography", "penetration testing", "cyber security", "cyber attack", "malware analysis"],
+    "Engineering Mathematics": ["theorem", "matrix", "calculus", "integration", "differential equation", "laplace"],
+    "Physics": ["quantum", "optics", "thermodynamics", "electromagnetic", "kinematics"],
+    "Chemistry": ["molecule", "organic chemistry", "titration", "periodic table", "reaction mechanism"]
+  }
+}

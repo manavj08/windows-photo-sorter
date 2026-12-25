@@ -1,0 +1,32 @@
+# your photos' data never goes in git
+dashboard/data/
+dashboard/demo/
+dashboard/peek/
+work/
+.env
+.venv/
+__pycache__/
+.DS_Store
+.claude/
+platform-tools/
+
+# Security & Local Artifacts (Day 2 Hygiene)
+.env
+.env.*
+!.env.example
+!.env.local.example
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.pem
+*.key
+*.crt
+*.pfx
+*.log
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
